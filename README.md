@@ -33,4 +33,3 @@ GitHubの「New issue」から、内容に合うフォームを選んでくだ�
 - `status:declined`: 不採用
 - `status:duplicate`: 重複
 - `status:fixed-next-release`: 次版へ反映済み
-

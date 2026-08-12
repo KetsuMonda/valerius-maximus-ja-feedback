@@ -117,4 +117,3 @@ body:
           required: true
         - label: この投稿が公開され、AIによる一次整理の対象となる場合があることを確認しました。
           required: true
-
