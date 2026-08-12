@@ -1,0 +1,16 @@
+{
+  "repository": {
+    "full_name": "KetsuMonda/valerius-maximus-ja-feedback"
+  },
+  "issue": {
+    "number": 12,
+    "html_url": "https://github.com/KetsuMonda/valerius-maximus-ja-feedback/issues/12",
+    "created_at": "2026-08-12T00:00:00Z",
+    "updated_at": "2026-08-12T00:00:00Z",
+    "labels": [
+      {"name": "type:text-feedback"},
+      {"name": "status:received"}
+    ],
+    "body": "### 対象版（edition_version）\n\nja-v0.1.0-rc1\n\n### 分類（category）\n\n翻訳\n\n### 巻（book）\n\n第2巻\n\n### 節番号（section_id）\n\n2.6.8\n\n### 該当する短い文章（quoted_text）\n\n該当する短い訳文\n\n### 問題点（problem）\n\nラテン語の主語との対応を確認してほしい。\n\n### 修正案（suggested_revision）\n\n\n\n### 根拠の種類（evidence_type）\n\nラテン語の文法・語義\n\n### 根拠・参照資料（evidence）\n\n底本の該当節を参照。\n\n### 確認事項（confirmation）\n\n- [x] 第三者資料の長文を転載せず、必要最小限の引用にとどめました。\n- [x] この投稿が公開され、AIによる一次整理の対象となる場合があることを確認しました。"
+  }
+}

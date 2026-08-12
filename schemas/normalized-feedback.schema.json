@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KetsuMonda/valerius-maximus-ja-feedback/schemas/normalized-feedback.schema.json",
+  "title": "Valerius Maximus Japanese Edition Normalized Feedback",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "feedback_id",
+    "source",
+    "form_type",
+    "target",
+    "report",
+    "environment",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "feedback_id": {"type": "string", "pattern": "^github-issue-[0-9]+$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "issue_number",
+        "issue_url",
+        "submitted_at",
+        "updated_at",
+        "untrusted_public_input"
+      ],
+      "properties": {
+        "repository": {"type": "string"},
+        "issue_number": {"type": "integer", "minimum": 1},
+        "issue_url": {"type": "string", "format": "uri"},
+        "submitted_at": {"type": "string"},
+        "updated_at": {"type": "string"},
+        "untrusted_public_input": {"const": true}
+      }
+    },
+    "form_type": {"enum": ["text", "display", "unknown"]},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edition_version", "book", "section_id", "quoted_text"],
+      "properties": {
+        "edition_version": {"type": "string", "maxLength": 80},
+        "book": {
+          "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "matter", "reference", "unknown"]
+        },
+        "section_id": {"type": "string", "maxLength": 80},
+        "quoted_text": {"type": "string", "maxLength": 600}
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "problem", "suggested_revision", "evidence_type", "evidence"],
+      "properties": {
+        "category": {
+          "enum": [
+            "translation",
+            "typo",
+            "proper_name",
+            "annotation",
+            "latin_source",
+            "structure_index",
+            "epub_display",
+            "other",
+            "unknown"
+          ]
+        },
+        "problem": {"type": "string", "maxLength": 4000},
+        "suggested_revision": {"type": "string", "maxLength": 4000},
+        "evidence_type": {
+          "enum": [
+            "none",
+            "latin_grammar",
+            "historical_source",
+            "parallel_edition_translation",
+            "bibliography_url",
+            "other",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "evidence": {"type": "string", "maxLength": 5000}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device", "operating_system", "reading_app", "reproduction_steps", "attachment_note"],
+      "properties": {
+        "device": {"type": "string", "maxLength": 300},
+        "operating_system": {"type": "string", "maxLength": 300},
+        "reading_app": {"type": "string", "maxLength": 300},
+        "reproduction_steps": {"type": "string", "maxLength": 4000},
+        "attachment_note": {"type": "string", "maxLength": 3000}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valid", "errors", "warnings"],
+      "properties": {
+        "valid": {"type": "boolean"},
+        "errors": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

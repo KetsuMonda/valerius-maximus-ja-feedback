@@ -1,0 +1,53 @@
+name: Validate feedback
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the public feedback repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Normalize and validate the Issue
+        id: normalize
+        run: >-
+          python scripts/normalize_issue.py
+          --event "$GITHUB_EVENT_PATH"
+          --output normalized-feedback.json
+
+      - name: Store normalized feedback for editorial intake
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.normalize.outputs.feedback_id }}
+          path: normalized-feedback.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Mark structurally valid feedback as received
+        if: steps.normalize.outputs.valid == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue edit "${{ github.event.issue.number }}" --add-label "status:received"
+          gh issue edit "${{ github.event.issue.number }}" --remove-label "status:needs-information" || true
+
+      - name: Request missing or inconsistent fields
+        if: steps.normalize.outputs.valid != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue edit "${{ github.event.issue.number }}" --add-label "status:needs-information"
+          gh issue edit "${{ github.event.issue.number }}" --remove-label "status:received" || true
+

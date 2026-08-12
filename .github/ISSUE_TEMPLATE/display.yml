@@ -1,0 +1,98 @@
+name: EPUB表示の不具合
+description: 文字化け、リンク、目次、画像、レイアウトなどの不具合を知らせる
+title: "[EPUB表示] "
+labels:
+  - "type:display-feedback"
+  - "status:received"
+body:
+  - type: dropdown
+    id: edition_version
+    attributes:
+      label: 対象版（edition_version）
+      options:
+        - ja-v0.1.0-rc1
+        - 版識別子が分からない
+    validations:
+      required: true
+
+  - type: dropdown
+    id: book
+    attributes:
+      label: 巻（book）
+      options:
+        - 第1巻
+        - 第2巻
+        - 第3巻
+        - 第4巻
+        - 第5巻
+        - 第6巻
+        - 第7巻
+        - 第8巻
+        - 第9巻
+        - 前付・後付
+        - 用語集・索引
+        - 不明
+    validations:
+      required: true
+
+  - type: input
+    id: section_id
+    attributes:
+      label: 節番号（section_id）
+      description: 分からない場合は「不明」と入力してください。
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 端末（device）
+      placeholder: Kindle Paperwhite、iPhone 15、Windows PC など
+    validations:
+      required: true
+
+  - type: input
+    id: operating_system
+    attributes:
+      label: OS（operating_system）
+      placeholder: iOS 20、Windows 11 など
+
+  - type: input
+    id: reading_app
+    attributes:
+      label: 閲覧アプリと版（reading_app）
+      placeholder: Apple Books、Thorium Reader 3.2 など
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 発生した問題（problem）
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: 再現手順（reproduction_steps）
+      description: どの画面から何を操作したかを順に記載してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachment_note
+    attributes:
+      label: 画像・補足（attachment_note）
+      description: 必要であればスクリーンショットを貼り付けてください。個人情報が写らないよう確認してください。
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 確認事項（confirmation）
+      options:
+        - label: 添付画像と本文に個人情報が含まれていないことを確認しました。
+          required: true
+        - label: この投稿が公開され、AIによる一次整理の対象となる場合があることを確認しました。
+          required: true
+

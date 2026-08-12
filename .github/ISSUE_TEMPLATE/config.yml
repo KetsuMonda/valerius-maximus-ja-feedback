@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 投稿前の確認
+    url: https://github.com/KetsuMonda/valerius-maximus-ja-feedback/blob/main/README.md
+    about: 対象範囲、投稿方法、公開情報の扱いを確認する

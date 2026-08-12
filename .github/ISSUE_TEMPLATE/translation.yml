@@ -1,0 +1,120 @@
+name: 翻訳・本文への指摘
+description: 訳文、誤字、固有名詞、注釈、ラテン語本文、章節・索引について知らせる
+title: "[翻訳・本文] "
+labels:
+  - "type:text-feedback"
+  - "status:received"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご指摘ありがとうございます。節番号と短い引用があると、該当箇所を正確に確認できます。
+        第三者の校訂版や翻訳は長く転載せず、必要最小限の引用と書誌情報またはURLを記載してください。
+
+  - type: dropdown
+    id: edition_version
+    attributes:
+      label: 対象版（edition_version）
+      description: 書籍の「版情報・フィードバック」ページに記載された版識別子を選んでください。
+      options:
+        - ja-v0.1.0-rc1
+        - 版識別子が分からない
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分類（category）
+      options:
+        - 翻訳
+        - 誤字・脱字
+        - 固有名詞
+        - 注釈
+        - ラテン語本文
+        - 章節・索引
+        - その他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: book
+    attributes:
+      label: 巻（book）
+      options:
+        - 第1巻
+        - 第2巻
+        - 第3巻
+        - 第4巻
+        - 第5巻
+        - 第6巻
+        - 第7巻
+        - 第8巻
+        - 第9巻
+        - 前付・後付
+        - 用語集・索引
+        - 不明
+    validations:
+      required: true
+
+  - type: input
+    id: section_id
+    attributes:
+      label: 節番号（section_id）
+      description: 例：2.6.8。分からない場合は「不明」と入力してください。
+      placeholder: 2.6.8
+    validations:
+      required: true
+
+  - type: textarea
+    id: quoted_text
+    attributes:
+      label: 該当する短い文章（quoted_text）
+      description: 場所を特定できる最小限の範囲を引用してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 問題点（problem）
+      description: どこが、なぜ問題だと考えたかを記載してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_revision
+    attributes:
+      label: 修正案（suggested_revision）
+      description: 修正案がある場合に記載してください。空欄でも構いません。
+
+  - type: dropdown
+    id: evidence_type
+    attributes:
+      label: 根拠の種類（evidence_type）
+      options:
+        - 根拠資料なし
+        - ラテン語の文法・語義
+        - 歴史資料・研究文献
+        - 別の校訂版・対訳
+        - 書誌情報・URL
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 根拠・参照資料（evidence）
+      description: 書名、編者・訳者、刊年、該当箇所、URLなどを記載してください。
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 確認事項（confirmation）
+      options:
+        - label: 第三者資料の長文を転載せず、必要最小限の引用にとどめました。
+          required: true
+        - label: この投稿が公開され、AIによる一次整理の対象となる場合があることを確認しました。
+          required: true
+
